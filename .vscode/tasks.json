@@ -1,0 +1,85 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Python: Format code",
+            "type": "shell",
+            "command": "uv",
+            "args": ["run", "ruff", "format", "hydra_plugins", "tests", "example"],
+            "isBackground": false
+        },
+        {
+            "label": "Python: Check format",
+            "type": "shell",
+            "command": "uv",
+            "args": ["run", "ruff", "format", "--check", "hydra_plugins", "tests", "example"],
+            "isBackground": false
+        },
+        {
+            "label": "Python: Lint with ruff",
+            "type": "shell",
+            "command": "uv",
+            "args": ["run", "ruff", "check", "hydra_plugins"],
+            "isBackground": false
+        },
+        {
+            "label": "Python: Type check (mypy)",
+            "type": "shell",
+            "command": "uv",
+            "args": ["run", "mypy", "hydra_plugins"],
+            "isBackground": false
+        },
+        {
+            "label": "Python: Lint with pylint",
+            "type": "shell",
+            "command": "uv",
+            "args": ["run", "pylint", "hydra_plugins"],
+            "isBackground": false
+        },
+        {
+            "label": "Python: Run tests",
+            "type": "shell",
+            "command": "uv",
+            "args": ["run", "pytest", "-n", "auto", "hydra_plugins", "tests"],
+            "isBackground": false,
+            "group": {
+                "kind": "test",
+                "isDefault": true
+            }
+        },
+        {
+            "label": "Python: Run tests with coverage",
+            "type": "shell",
+            "command": "uv",
+            "args": ["run", "pytest", "-v", "-n", "auto", "--cov=hydra_plugins", "--cov-report=html", "--cov-report=term", "--durations=10", "hydra_plugins", "tests"],
+            "isBackground": false
+        },
+        {
+            "label": "Python: Format + Lint",
+            "type": "shell",
+            "command": "uv",
+            "args": ["run", "ruff", "format", "hydra_plugins", "tests", "example"],
+            "isBackground": false,
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        },
+        {
+            "label": "Python: Lint full suite (ruff + mypy + pylint)",
+            "type": "shell",
+            "command": "uv",
+            "args": ["run", "ruff", "check", "--fix", "hydra_plugins"],
+            "isBackground": false,
+            "dependsOn": ["Python: Type check (mypy)", "Python: Lint with pylint"]
+        },
+        {
+            "label": "Setup: Sync dependencies with uv",
+            "type": "shell",
+            "command": "uv",
+            "args": ["sync", "--all-groups"],
+            "isBackground": false,
+            "problemMatcher": []
+        }
+    ]
+}

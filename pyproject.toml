@@ -1,0 +1,136 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hydra-submitthem-launcher"
+readme = "README.md"
+authors = [{name = "Xavier Roynard", email = "xavroynard@hotmail.com"}]
+requires-python = ">=3.10"
+dynamic = ["version", "description"]
+
+dependencies = [
+    "hydra-core>=1.3.0",
+    "submitthem>=1.0.0",
+]
+
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Development Status :: 4 - Beta",
+]
+
+[project.urls]
+Source = "https://github.com/xroynard/hydra_submitthem_launcher"
+Tracker = "https://github.com/xroynard/hydra_submitthem_launcher/issues"
+
+[project.entry-points."hydra_plugins"]
+hydra_submitthem_launcher = "hydra_plugins.hydra_submitthem_launcher"
+
+[tool.hatch.version]
+path = "hydra_plugins/hydra_submitthem_launcher/__init__.py"
+pattern = '__version__ = "(?P<version>[^"]+)"'
+
+[tool.hatch.build.targets.wheel]
+packages = ["hydra_plugins"]
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.uv]
+python-preference = "managed"
+default-groups = ["dev"]
+
+[tool.uv.pip]
+compile-bytecode = true
+
+[dependency-groups]
+test = [
+    "pytest>=7.4.2",
+    "pytest-asyncio>=0.15.0",
+    "pytest-cov>=4.1.0",
+    "pytest-xdist>=3.6.1",
+    "coverage[toml]>=5.1",
+]
+lint = [
+    "ruff>=0.1.0",
+    "mypy>=1.4.1",
+    "pylint>=3.0.0",
+]
+format = [
+    "ruff>=0.1.0",
+    "pre-commit>=1.15.2",
+]
+release = [
+    "hatchling>=1.17.0",
+]
+dev = [
+    { include-group = "test" },
+    { include-group = "lint" },
+    { include-group = "format" },
+    { include-group = "release" },
+]
+
+[tool.ruff]
+line-length = 110
+extend-exclude = [".git", ".mypy_cache", "venv"]
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # Pyflakes
+    "I",    # isort
+    "B",    # flake8-bugbear
+    "C4",   # flake8-comprehensions
+    "UP",   # pyupgrade
+]
+ignore = [
+    "E501",  # line too long (handled by formatter)
+]
+
+[tool.pylint."MESSAGES CONTROL"]
+disable = """
+    broad-except,
+    fixme,
+    invalid-name,
+    logging-fstring-interpolation,
+    missing-docstring,
+    no-else-return,
+    no-member,
+    protected-access,
+    too-few-public-methods,
+    useless-import-alias,
+    unspecified-encoding,
+    too-many-positional-arguments,
+    duplicate-code,
+"""
+
+[tool.pylint.FORMAT]
+max-line-length = "140"
+
+[tool.pylint.SIMILARITIES]
+ignore-imports = "yes"
+
+[tool.coverage.run]
+omit = ["*/test_*.py", "/tmp/pytest*/*"]
+
+[tool.coverage.report]
+fail_under = 80
+exclude_lines = [
+    "pragma: no cover",
+    "raise NotImplementedError",
+    "^\\s+\\.\\.\\.$",
+]
+
+[tool.mypy]
+show_error_codes = true
+files = ["hydra_plugins", "tests"]
+
+[[tool.mypy.overrides]]
+module = ["hydra"]
+ignore_missing_imports = true
